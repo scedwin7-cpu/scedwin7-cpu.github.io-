@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Mi Gran Inspiración</title>
+    <title>Para Alguien Especial</title>
+    <!-- Tipografía Elegante de Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,600&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
     
     <style>
         * {
@@ -18,16 +19,14 @@
         body, html {
             width: 100%;
             height: 100%;
+            overflow: hidden;
             font-family: 'Montserrat', sans-serif;
-            background-color: #FFF0F2; /* Tono base rosa suave */
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
+            background-color: #FFF5F5; /* Blanco rosado suave */
         }
 
-        /* --- CONTROL DE LA GALERÍA ROMÁNTICA DE FONDO --- */
-        .bg-slider {
-            position: fixed;
+        /* Contenedor del video o imagen de fondo */
+        .background-container {
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
@@ -35,69 +34,123 @@
             z-index: 1;
         }
 
-        .bg-slide {
-            position: absolute;
+        .background-container video, 
+        .background-container img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
-            opacity: 0;
-            transition: opacity 2s ease-in-out;
         }
 
-        /* Clase activa para la transición suave de tus fotos */
-        .bg-slide.active {
-            opacity: 1;
-        }
-
-        /* Filtro de Ensueño: Desenfoque cristalino y gradiente rosa/blanco */
+        /* Capa superpuesta elegante (Overlay) para dar contraste y tono rosado */
         .overlay {
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background: linear-gradient(
                 135deg, 
-                rgba(255, 245, 247, 0.45) 0%, 
-                rgba(45, 35, 40, 0.35) 100%
+                rgba(255, 240, 245, 0.4) 0%, 
+                rgba(20, 20, 20, 0.3) 100%
             );
-            backdrop-filter: blur(5px); 
-            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(2px); /* Suavizado premium */
             z-index: 2;
         }
 
-        /* --- ÁREA CENTRAL: LA FRASE --- */
-        .main-container {
+        /* Contenedor principal del texto */
+        .main-content {
             position: relative;
-            flex: 1;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
+            width: 100%;
+            height: 100%;
             z-index: 3;
-            padding: 60px 20px;
+            padding: 20px;
+            text-align: center;
         }
 
-        /* Tarjeta de Cristal Esmerilado Premium */
-        .romantic-card {
+        /* Tarjeta cristalina para la frase */
+        .card {
             background: rgba(255, 255, 255, 0.85);
-            padding: 50px 45px;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(253, 182, 199, 0.3);
-            max-width: 650px;
-            width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            text-align: center;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(253, 182, 199, 0.3);
+            max-width: 600px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
             
-            /* Animación suave de entrada */
+            /* Animación de entrada suave */
             opacity: 0;
             transform: translateY(30px);
-            animation: elegantFadeIn 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation: fadeInUp 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
             animation-delay: 0.5s;
         }
 
+        /* Estilo de la frase romántica */
         .romantic-phrase {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 2.1rem;
-            font-weight: 400;
-            font
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #4A3E3D; /* Gris cálido oscuro, más suave que el negro */
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Detalle decorativo minimalista */
+        .heart-icon {
+            color: #FBB6CE; /* Rosado suave */
+            font-size: 1.5rem;
+            margin-top: 15px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Ajustes para pantallas pequeñas (móviles) */
+        @media (max-width: 768px) {
+            .romantic-phrase {
+                font-size: 1.4rem;
+            }
+            .card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo de Pantalla -->
+    <div class="background-container">
+        <!-- NOTA: Cuando tengas tu video listo, descomenta la línea de abajo y borra la etiqueta <img> -->
+        <!-- <video autoplay muted loop playsinline src="tu-video.mp4"></video> -->
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200" alt="Fondo Romántico Temporal">
+        <div class="overlay"></div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="main-content">
+        <div class="card">
+            <p class="romantic-phrase">
+                "Con tal de hacerte feliz, nunca pararía de darte lo mejor de mí. Eres la más grande fuente de inspiración para vivir cada uno de mis días con intensidad y para descubrir mi enorme capacidad de amar."
+            </p>
+            <div class="heart-icon">✦ ♥ ✦</div>
+        </div>
+    </div>
+
+</body>
+</html>
